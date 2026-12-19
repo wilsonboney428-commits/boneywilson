@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Picker Route & Slotting Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; }
+    label { display: block; margin-top: 12px; font-size: 14px; color: #94a3b8; }
+    input, button { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #334155; font-size: 15px; }
+    input { background: #0f172a; color: #fff; }
+    button { background: #22c55e; color: #052e16; font-weight: 700; border: none; margin-top: 18px; cursor: pointer; }
+    .out { margin-top: 20px; padding: 16px; background: #0f172a; border-radius: 8px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Warehouse Picker Route & Slotting Calculator</h1>
+    <p>Estimate picking travel distance and shift throughput for a zone-based warehouse.</p>
+    <label>Orders per shift</label>
+    <input id="orders" type="number" value="180" />
+    <label>Average picks per order</label>
+    <input id="picks" type="number" value="6" />
+    <label>Average meters walked per pick</label>
+    <input id="meters" type="number" value="14" />
+    <label>Shift hours</label>
+    <input id="hours" type="number" value="8" />
+    <button onclick="calc()">Calculate Metrics</button>
+    <div class="out" id="result">Click calculate to see results.</div>
+  </div>
+  <script>
+    function calc() {
+      const orders = +document.getElementById('orders').value || 0;
+      const picks = +document.getElementById('picks').value || 0;
+      const meters = +document.getElementById('meters').value || 0;
+      const hours = +document.getElementById('hours').value || 1;
+      const totalPicks = orders * picks;
+      const km = (totalPicks * meters) / 1000;
+      const uph = (totalPicks / hours).toFixed(1);
+      document.getElementById('result').innerHTML =
+        <strong>Total Picks:</strong> ${totalPicks}<br> +
+        <strong>Estimated Distance:</strong> ${km.toFixed(2)} km<br> +
+        <strong>Units Per Hour (UPH):</strong> ${uph};
+    }
+    calc();
+  </script>
+</body>
+</html>
